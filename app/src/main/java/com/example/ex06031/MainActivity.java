@@ -26,6 +26,11 @@ public class MainActivity extends AppCompatActivity {
 
     public void clicked(View view) {
         count++;
-        tV.setText("This is a click number: "+count);
+        if(count == 6){
+            tV.setText("Enough to click. Go to new start!");
+            count = 0;
+        }
+        else
+            tV.setText("This is a click number: "+count);
     }
 }
