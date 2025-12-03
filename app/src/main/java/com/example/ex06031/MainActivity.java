@@ -15,6 +15,8 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
     TextView tV;
     int count;
+    boolean valid;
+    int copy;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,11 +28,20 @@ public class MainActivity extends AppCompatActivity {
 
     public void clicked(View view) {
         count++;
-        if(count == 6){
-            tV.setText("Enough to click. Go to new start!");
-            count = 0;
+        copy = count;
+        valid = true;
+        while (copy != 0) {
+            if (copy == 7 || copy % 10 == 7) {
+                tV.setText("BOOM !");
+                valid = false;
+                break;
+            }
+            copy = copy / 10;
         }
-        else
-            tV.setText("This is a click number: "+count);
+        if (count % 7 == 0) {
+            tV.setText("BOOM !");
+        } else if (valid) {
+            tV.setText("This is a click number: " + count);
+        }
     }
 }
