@@ -14,15 +14,18 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
     TextView tV;
+    int count;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         tV = findViewById(R.id.tV);
+        count = 0;
     }
 
     public void clicked(View view) {
-        tV.setVisibility(VISIBLE);
+        count++;
+        tV.setText("This is a click number: "+count);
     }
 }
